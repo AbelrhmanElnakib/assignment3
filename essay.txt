@@ -1,0 +1,51 @@
+-1
+
+The Event Loop is what allows Node.js to handle many tasks without using multiple threads
+Node.js runs on a single main thread
+Event loop check : 
+if there are callbacks ready to run
+if promises are resolved
+if timers or I/O tasks are finished
+
+-2
+
+Libuv is the low-level library that Node.js depends on
+JavaScript alone cannot handle things like file system access or networking efficiently.
+Libuv handles: 
+the Event Loop
+asynchronous I/O
+the thread pool
+timers and system-level tasks
+
+-3
+
+When you call an async function:
+Node.js sends the task to Libuv
+If the task is heavy (like file I/O), it goes to the thread pool
+Node.js keeps running other code without waiting
+When the task finishes, its callback or promise is added to a queue
+The Event Loop executes it when the call stack is empty
+
+-4
+
+Call Stack: where functions are executed right now
+Event Queue: where finished async callbacks wait
+Event Loop: the controller that moves tasks from the queue to the call stack
+
+-5
+
+file system operations
+crypto
+compression
+By default, Node.js uses 4 threads.
+You can change the size using this environment variable:
+UV_THREADPOOL_SIZE=8
+
+-6
+Blocking code stops the call stack until it finishes.
+Non-blocking code runs in the background and lets Node.js continue executing other tasks
+
+Node.js avoids blocking by:
+using async APIs
+offloading heavy work to the thread pool
+using the Event Loop to manage callbacks
